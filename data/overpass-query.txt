@@ -1,0 +1,18 @@
+[out:json][timeout:120];
+way(395256540)->.campus;
+.campus map_to_area->.a;
+(
+  .campus;
+  way["highway"](area.a);
+  way["name"](area.a);
+  way["building"](area.a);
+  way["landuse"](area.a);
+  way["leisure"](area.a);
+  way["natural"](area.a);
+  way["amenity"](area.a);
+  node["name"](area.a);
+  node["barrier"](area.a);
+  node["entrance"](area.a);
+  relation["type"="multipolygon"]["name"](area.a);
+);
+out geom;

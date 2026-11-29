@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Find your way around the TIET Patiala campus: walking, cycling and skateboarding routes with landmark directions. No GPS needed." />
+    <meta name="theme-color" content="#1f3a5c" />
+    <title>TIET Navigator</title>
+
+    <!-- Link previews (WhatsApp, LinkedIn, Discord...). After deploying, replace SITE_URL below with your real address,
+         e.g. https://tiet-navigator.netlify.app: most apps only show the image when its address is complete. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TIET Navigator" />
+    <meta property="og:description" content="Campus routes for TIET Patiala by walk, cycle or skateboard, guided by landmarks. No GPS needed." />
+    <meta property="og:url" content="SITE_URL/" />
+    <meta property="og:image" content="SITE_URL/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Apply the saved theme before the page paints, so dark mode does not flash white. -->
+    <script>
+      if ((localStorage.getItem('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.documentElement.classList.add('dark')
+    </script>
+    <script type="module" crossorigin src="/assets/index-Dad7Ye5V.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D8UkSNYO.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

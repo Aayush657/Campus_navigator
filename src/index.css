@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The site's main colour (header, Find route button). Change it here. */
+@theme {
+  --color-brand: #1f3a5c;
+  --color-brand-light: #2c4f7a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Everything outside the campus outline is this plain colour. */
+:root {
+  --map-outside: #d4d4d4;
+}
+.dark {
+  --map-outside: #111317;
+  color-scheme: dark;
+}
+
+.leaflet-container {
+  font: inherit;
+  background: var(--map-outside);
+}
+
+/* divIcon wrapper: Leaflet's default white box would show behind our round markers. */
+.place-icon {
+  background: none;
+  border: none;
+}
+
+.leaflet-bar {
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08) !important;
+  overflow: hidden;
+}
+.dark .leaflet-bar {
+  border-color: #374151 !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+}
+
+/* Keyboard focus: one clear outline in the site colour. */
+:focus-visible {
+  outline: 2px solid #2c4f7a;
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: #7dd3fc;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip,
+.dark .leaflet-tooltip,
+.dark .leaflet-bar a {
+  background: #1f2937;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+.dark .leaflet-tooltip-top::before {
+  border-top-color: #1f2937;
+}
+.dark .leaflet-control-attribution {
+  background: rgb(17 19 23 / 0.8);
+  color: #9ca3af;
+}
+.dark .leaflet-control-attribution a {
+  color: #93c5fd;
+}
+
+@keyframes focus-pulse {
+  from {
+    stroke-opacity: 1;
+  }
+  to {
+    stroke-opacity: 0.2;
+  }
+}
+.focus-pulse {
+  animation: focus-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.zoomed-out .place-icon > div {
+  transform: scale(0.7);
+}
