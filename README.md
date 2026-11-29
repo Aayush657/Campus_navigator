@@ -4,7 +4,7 @@
 
 A campus map for Thapar Institute of Engineering and Technology (TIET), Patiala. Pick where you are and where you want to go, choose to walk, cycle or skateboard, and it guides you there one landmark at a time. No GPS, no tracking, no backend.
 
-**Live demo:** SITE_URL
+**Live demo:** (https://campus-navigator-iz10.netlify.app)
 
 ![TIET Navigator](public/og-image.png)
 
