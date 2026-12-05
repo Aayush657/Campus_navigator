@@ -288,7 +288,7 @@ sequenceDiagram
 - No refresh tokens: after 60 minutes the user signs in again (see future work).
 - The browser keeps the token in `localStorage`. That is readable by any script on the page, so the app renders no user-supplied HTML; an httpOnly cookie would be the stronger option.
 
-## Routing algorithms
+## Routing algorithms used
 
 The engine (`backend/app/routing/`) is a Python port of the frontend engine, checked against it on **801 sampled routes** (every place to three others, in each mode). Node sequences, distances, direction text and alternatives all match exactly (`tests/routing/test_parity.py`).
 
