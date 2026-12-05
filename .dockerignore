@@ -1,0 +1,16 @@
+# Build context for backend/Dockerfile (the repository root). The backend needs only backend/ and
+# the shared map data in frontend/src/data; frontend/Dockerfile uses frontend/ as its context.
+.git
+.env
+docs
+frontend
+!frontend/src/data
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.hypothesis
+**/*.egg-info
+backend/.env
+backend/tests

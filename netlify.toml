@@ -1,5 +1,6 @@
 # Netlify reads this automatically: no settings to fill in on their site.
 [build]
+  base = "frontend" # command and publish are relative to this folder
   command = "npm run build"
   publish = "dist"
 

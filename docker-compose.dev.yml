@@ -1,0 +1,27 @@
+name: tiet-navigator-dev
+
+# Local development: only PostgreSQL in Docker, the API and the frontend run on your machine
+# with hot reload. The database is published on 127.0.0.1 only (not on your network).
+#   docker compose -f docker-compose.dev.yml up -d
+# It creates two databases: "navigator" for the app and "navigator_test" for pytest.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: navigator
+      POSTGRES_USER: navigator
+      POSTGRES_PASSWORD: navigator-dev-password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+      - ./backend/scripts/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U navigator -d navigator"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata-dev:

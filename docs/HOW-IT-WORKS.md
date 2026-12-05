@@ -2,6 +2,8 @@
 
 The full technical notes: data pipeline, graph building, routing, transport-mode rules, directions, survey data, tests and known limits. For a quick overview see the [README](../README.md).
 
+> **Version 2 note.** This file describes the routing rules and the browser engine (`frontend/src/lib/`). Paths in this file are relative to the `frontend/` folder. Since version 2 the same rules are also implemented in Python (`backend/app/routing/`), and the app asks the FastAPI backend for routes first, using the browser engine only when the backend can't be reached. Where this file says "there is no backend", that is still true for the static Netlify build. The backend, database and API are described in the README.
+
 
 An interactive map of Thapar Institute of Engineering and Technology (TIET), Patiala. Pick a start, a destination and a way to travel (walking, cycling or skateboarding), and the app finds the shortest suitable route. It shows the distance, the estimated time and directions told through the landmarks you pass. It uses no GPS or location tracking: you choose both places yourself.
 
